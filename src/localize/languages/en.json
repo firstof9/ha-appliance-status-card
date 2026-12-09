@@ -67,6 +67,17 @@
     "cooking": "Cooking"
   },
   "editor": {
+    "appliance_type": "Appliance Type",
+    "appliance_type_microwave": "Microwave",
+    "appliance_type_oven": "Oven",
+    "appliance_type_cooktop": "Cooktop",
+    "appliance_type_dishwasher": "Dishwasher",
+    "appliance_type_washer": "Washer",
+    "appliance_type_dryer": "Dryer",
+    "appliance_type_refrigerator": "Refrigerator",
+    "appliance_type_kettle": "Kettle",
+    "appliance_type_coffee_maker": "Coffee Maker",
+    "appliance_type_custom": "Custom",
     "device_id": "Appliance Device",
     "power_entity": "Power Entity (Optional)",
     "machine_state_entity": "Machine State Entity (Optional)",

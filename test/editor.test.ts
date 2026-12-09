@@ -718,3 +718,43 @@ it('offers coffee maker device mapping and alert fields', () => {
   expect(schema.some((field: any) => field.name === 'machine_state_entity')).toBe(true);
   expect(schema.some((field: any) => field.name === 'alarm_code_entity')).toBe(true);
 });
+
+describe('ApplianceCardEditor appliance type picker', () => {
+  const allTypes = ['microwave', 'oven', 'cooktop', 'dishwasher', 'washer', 'dryer', 'refrigerator', 'kettle', 'coffee_maker', 'custom'];
+
+  it('offers every appliance type as the first field with a translated label', () => {
+    const editor = document.createElement('appliance-card-editor') as ApplianceCardEditor;
+    editor.setConfig({ type: 'custom:appliance-card', appliance_type: 'microwave' });
+    const schema = (editor as any)._schema();
+
+    expect(schema[0].name).toBe('appliance_type');
+    expect(schema[0].label).toBe('Appliance Type');
+    const options = schema[0].selector.select.options;
+    expect(options.map((o: any) => o.value)).toEqual(allTypes);
+    for (const option of options) {
+      expect(option.label).not.toContain('editor.');
+    }
+    expect(options.find((o: any) => o.value === 'coffee_maker').label).toBe('Coffee Maker');
+  });
+
+  it('switches the type-specific fields when the type changes', () => {
+    const editor = document.createElement('appliance-card-editor') as ApplianceCardEditor;
+    editor.hass = { ...mockHass } as any;
+    editor.setConfig({ type: 'custom:appliance-card', appliance_type: 'microwave' });
+
+    let emitted: any;
+    editor.addEventListener('config-changed', (ev: Event) => {
+      emitted = (ev as CustomEvent).detail.config;
+    });
+    (editor as any)._valueChanged(
+      new CustomEvent('value-changed', {
+        detail: { value: { type: 'custom:appliance-card', appliance_type: 'refrigerator' } },
+      }),
+    );
+
+    expect(emitted.appliance_type).toBe('refrigerator');
+    const names = (editor as any)._schema().map((field: any) => field.name);
+    expect(names).toContain('fridge_temp_entity');
+    expect(names).not.toContain('fan_entity');
+  });
+});

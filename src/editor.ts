@@ -56,7 +56,30 @@ export class ApplianceCardEditor extends LitElement {
 
     const t = (key: string) => localize(`editor.${key}`, this.hass);
 
+    const applianceTypes: ApplianceCardConfig['appliance_type'][] = [
+      'microwave',
+      'oven',
+      'cooktop',
+      'dishwasher',
+      'washer',
+      'dryer',
+      'refrigerator',
+      'kettle',
+      'coffee_maker',
+      'custom',
+    ];
+
     const baseSchema = [
+      {
+        name: 'appliance_type',
+        label: t('appliance_type'),
+        selector: {
+          select: {
+            mode: 'dropdown',
+            options: applianceTypes.map((type) => ({ value: type, label: t(`appliance_type_${type}`) })),
+          },
+        },
+      },
       {
         name: 'device_id',
         label: t('device_id'),
