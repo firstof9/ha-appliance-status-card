@@ -6,6 +6,7 @@ import { styles } from './styles/styles';
 import { formatCountdown, getFilterColor, getAsset } from './utils';
 import { localize } from './localize/localize';
 import { getAlarmIcon } from './icons/alarm-icons';
+import { ensureSegmentFont } from './fonts/segment-font';
 import './editor';
 import { version } from '../package.json';
 
@@ -15,6 +16,8 @@ console.info(
   'color: white; background: #008cc0; font-weight: 700;',
   'color: #008cc0; background: white; font-weight: 700;',
 );
+
+ensureSegmentFont();
 
 @customElement('appliance-card')
 export class ApplianceCard extends LitElement {
