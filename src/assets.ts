@@ -7,7 +7,6 @@ import coffee_maker_espresso_png from '../images/coffee_maker/espresso.png';
 import dishwasher_appliance_png from '../images/dishwasher/appliance.png';
 import dishwasher_dry_plate_on_png from '../images/dishwasher/dry-plate-on.png';
 import dishwasher_dry_plate_png from '../images/dishwasher/dry-plate.png';
-import dishwasher_hass_samsung_dishwasher_card_bg_steel_png from '../images/dishwasher/hass-samsung-dishwasher-card-bg-steel.png';
 import dishwasher_lock_on_png from '../images/dishwasher/lock-on.png';
 import dishwasher_lock_png from '../images/dishwasher/lock.png';
 import dishwasher_prewash_on_png from '../images/dishwasher/prewash-on.png';
@@ -25,7 +24,6 @@ import dryer_cool_on_png from '../images/dryer/cool-on.png';
 import dryer_cool_png from '../images/dryer/cool.png';
 import dryer_dry_on_png from '../images/dryer/dry-on.png';
 import dryer_dry_png from '../images/dryer/dry.png';
-import dryer_hass_samsung_dryer_card_bg_black_png from '../images/dryer/hass-samsung-dryer-card-bg-black.png';
 import dryer_lock_on_png from '../images/dryer/lock-on.png';
 import dryer_lock_png from '../images/dryer/lock.png';
 import dryer_wifi_on_png from '../images/dryer/wifi-on.png';
@@ -48,7 +46,6 @@ import microwave_cooking_on_png from '../images/microwave/cooking-on.png';
 import microwave_cooking_png from '../images/microwave/cooking.png';
 import microwave_grill_on_png from '../images/microwave/grill-on.png';
 import microwave_grill_png from '../images/microwave/grill.png';
-import microwave_hass_samsung_microwave_card_bg_black_png from '../images/microwave/hass-samsung-microwave-card-bg-black.png';
 import microwave_hot_blast_on_png from '../images/microwave/hot_blast-on.png';
 import microwave_hot_blast_png from '../images/microwave/hot_blast.png';
 import microwave_microwave_on_png from '../images/microwave/microwave-on.png';
@@ -79,11 +76,9 @@ import oven_steam_png from '../images/oven/steam.png';
 import refrigerator_appliance_png from '../images/refrigerator/appliance.png';
 import refrigerator_freezer_temp_png from '../images/refrigerator/freezer-temp.png';
 import refrigerator_fridge_temp_png from '../images/refrigerator/fridge-temp.png';
-import refrigerator_hass_samsung_fridge_card_bg_black_png from '../images/refrigerator/hass-samsung-fridge-card-bg-black.png';
 import refrigerator_icemaker_off_png from '../images/refrigerator/icemaker_off.png';
 import refrigerator_icemaker_on_png from '../images/refrigerator/icemaker_on.png';
 import washer_appliance_png from '../images/washer/appliance.png';
-import washer_hass_samsung_washer_card_bg_black_png from '../images/washer/hass-samsung-washer-card-bg-black.png';
 import washer_lock_on_png from '../images/washer/lock-on.png';
 import washer_lock_png from '../images/washer/lock.png';
 import washer_rinse_on_png from '../images/washer/rinse-on.png';
@@ -108,7 +103,6 @@ export const ASSETS: Record<string, Record<string, string>> = {
     'appliance.png': dishwasher_appliance_png,
     'dry-plate-on.png': dishwasher_dry_plate_on_png,
     'dry-plate.png': dishwasher_dry_plate_png,
-    'hass-samsung-dishwasher-card-bg-steel.png': dishwasher_hass_samsung_dishwasher_card_bg_steel_png,
     'lock-on.png': dishwasher_lock_on_png,
     'lock.png': dishwasher_lock_png,
     'prewash-on.png': dishwasher_prewash_on_png,
@@ -128,7 +122,6 @@ export const ASSETS: Record<string, Record<string, string>> = {
     'cool.png': dryer_cool_png,
     'dry-on.png': dryer_dry_on_png,
     'dry.png': dryer_dry_png,
-    'hass-samsung-dryer-card-bg-black.png': dryer_hass_samsung_dryer_card_bg_black_png,
     'lock-on.png': dryer_lock_on_png,
     'lock.png': dryer_lock_png,
     'wifi-on.png': dryer_wifi_on_png,
@@ -136,8 +129,6 @@ export const ASSETS: Record<string, Record<string, string>> = {
   },
   'freeze_dryer': {
     'appliance.png': freeze_dryer_appliance_png,
-  },
-  'general': {
   },
   'kettle': {
     'appliance.png': kettle_appliance_png,
@@ -159,7 +150,6 @@ export const ASSETS: Record<string, Record<string, string>> = {
     'cooking.png': microwave_cooking_png,
     'grill-on.png': microwave_grill_on_png,
     'grill.png': microwave_grill_png,
-    'hass-samsung-microwave-card-bg-black.png': microwave_hass_samsung_microwave_card_bg_black_png,
     'hot_blast-on.png': microwave_hot_blast_on_png,
     'hot_blast.png': microwave_hot_blast_png,
     'microwave-on.png': microwave_microwave_on_png,
@@ -194,13 +184,11 @@ export const ASSETS: Record<string, Record<string, string>> = {
     'appliance.png': refrigerator_appliance_png,
     'freezer-temp.png': refrigerator_freezer_temp_png,
     'fridge-temp.png': refrigerator_fridge_temp_png,
-    'hass-samsung-fridge-card-bg-black.png': refrigerator_hass_samsung_fridge_card_bg_black_png,
     'icemaker_off.png': refrigerator_icemaker_off_png,
     'icemaker_on.png': refrigerator_icemaker_on_png,
   },
   'washer': {
     'appliance.png': washer_appliance_png,
-    'hass-samsung-washer-card-bg-black.png': washer_hass_samsung_washer_card_bg_black_png,
     'lock-on.png': washer_lock_on_png,
     'lock.png': washer_lock_png,
     'rinse-on.png': washer_rinse_on_png,
