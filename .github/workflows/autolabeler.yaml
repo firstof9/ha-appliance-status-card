@@ -1,11 +1,13 @@
 name: Auto Labeler
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize]
 
 jobs:
   labeler:
+    # Skip fork pull requests because their token is read-only
+    if: github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
       pull-requests: write
