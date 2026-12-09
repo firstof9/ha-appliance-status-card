@@ -1,7 +1,7 @@
 import { LitElement, html, TemplateResult, PropertyValues } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { customElement, property, state } from 'lit/decorators.js';
-import { HomeAssistant, ApplianceCardConfig } from './types';
+import { HomeAssistant, ApplianceCardConfig, HassEntityState } from './types';
 import { styles } from './styles/styles';
 import { formatCountdown, getFilterColor, getAsset } from './utils';
 import { localize } from './localize/localize';
@@ -1178,8 +1178,16 @@ export class ApplianceCard extends LitElement {
     const applianceImg = this.config.appliance_image || this._getAsset('refrigerator', 'appliance.png');
     const bgColor = this.config.background_color || '#3d3d3d';
 
-    const fTemp = fridgeTemp ? Math.round(parseFloat(fridgeTemp.state)).toString().padStart(2, ' ') : '--';
-    const frzTemp = freezerTemp ? Math.round(parseFloat(freezerTemp.state)).toString().padStart(2, ' ') : '--';
+    const formatTemp = (stateObj: HassEntityState | null | undefined): string => {
+      const value = stateObj ? parseFloat(stateObj.state) : NaN;
+      return Number.isFinite(value) ? Math.round(value).toString().padStart(2, ' ') : '--';
+    };
+    const fTemp = formatTemp(fridgeTemp);
+    const frzTemp = formatTemp(freezerTemp);
+
+    const filterUsage = filterStatus ? parseFloat(filterStatus.state) : NaN;
+    const hasFilterUsage = Number.isFinite(filterUsage);
+    const filterRemaining = hasFilterUsage ? Math.max(0, Math.min(100, 100 - filterUsage)) : 0;
 
     return html`
       <ha-card>
@@ -1242,10 +1250,10 @@ export class ApplianceCard extends LitElement {
                     <div class="progress-bar">
                       <div
                         class="progress-fill"
-                        style="width: ${100 - parseFloat(filterStatus.state)}%; background-color: ${this._getFilterColor(filterStatus.state)}"
+                        style="width: ${filterRemaining}%; background-color: ${this._getFilterColor(filterStatus.state)}"
                       ></div>
                     </div>
-                    <span class="filter-percentage" style="color: ${this._getFilterColor(filterStatus.state)}">${filterStatus.state}%</span>
+                    <span class="filter-percentage" style="color: ${this._getFilterColor(filterStatus.state)}">${hasFilterUsage ? `${filterStatus.state}%` : '--'}</span>
                   </div>
                 </div>
               `

@@ -209,6 +209,57 @@ describe('ApplianceCard rendering', () => {
     expect(freezerColumn).toBeTruthy();
   });
 
+  it('should show placeholders for unavailable refrigerator temperatures and filter usage', async () => {
+    element.setConfig({
+      type: 'custom:appliance-card',
+      appliance_type: 'refrigerator',
+      fridge_temp_entity: 'sensor.refrigerator_temp',
+      freezer_temp_entity: 'sensor.freezer_temp',
+      filter_status_entity: 'sensor.refrigerator_filter',
+    });
+    element.hass = {
+      ...mockHass,
+      states: {
+        ...mockHass.states,
+        'sensor.refrigerator_temp': { state: 'unavailable', attributes: {} },
+        'sensor.freezer_temp': { state: 'unknown', attributes: {} },
+        'sensor.refrigerator_filter': { state: 'unavailable', attributes: {} },
+      },
+    } as any;
+
+    await element.updateComplete;
+
+    const root = element.shadowRoot!;
+    expect(root.querySelector('.fridge-value')?.textContent).toBe('--');
+    expect(root.querySelector('.freezer-value')?.textContent).toBe('--');
+    expect(root.querySelector('.filter-percentage')?.textContent).toBe('--');
+    expect((root.querySelector('.progress-fill') as HTMLElement).style.width).toBe('0%');
+    expect(root.textContent).not.toContain('NaN');
+  });
+
+  it('should clamp the refrigerator filter bar and keep the reported percentage', async () => {
+    element.setConfig({
+      type: 'custom:appliance-card',
+      appliance_type: 'refrigerator',
+      filter_status_entity: 'sensor.refrigerator_filter',
+    });
+    const withFilter = (state: string) =>
+      ({
+        ...mockHass,
+        states: { ...mockHass.states, 'sensor.refrigerator_filter': { state, attributes: {} } },
+      }) as any;
+
+    element.hass = withFilter('35');
+    await element.updateComplete;
+    const root = element.shadowRoot!;
+    expect(root.querySelector('.filter-percentage')?.textContent).toBe('35%');
+    expect((root.querySelector('.progress-fill') as HTMLElement).style.width).toBe('65%');
+
+    element.hass = withFilter('120');
+    await element.updateComplete;
+    expect((root.querySelector('.progress-fill') as HTMLElement).style.width).toBe('0%');
+  });
+
   it('should render the card with washer configuration and weight_sensing stage active', async () => {
     const hass = {
       ...mockHass,
