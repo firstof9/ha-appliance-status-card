@@ -1,7 +1,7 @@
 name-template: '$RESOLVED_VERSION'
 tag-template: '$RESOLVED_VERSION'
 version-template: '$MAJOR.$MINOR.$PATCH'
-change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
+pr-template: '- $PR_TITLE @$PR_AUTHOR (#$PR_NUMBER)'
 sort-direction: ascending
 
 categories:
@@ -35,34 +35,41 @@ categories:
 
   # Changelog Grouping Categories
   - title: '✨ Enhancements'
-    labels:
-      - 'enhancement'
+    when:
+      labels:
+        - 'enhancement'
   - title: '🚀 Features'
-    labels:
-      - 'feature'
-      - 'feat'
+    when:
+      labels:
+        - 'feature'
+        - 'feat'
   - title: '🐛 Bug Fixes'
-    labels:
-      - 'fix'
-      - 'bug'
+    when:
+      labels:
+        - 'fix'
+        - 'bug'
   - title: '⚡ Performance'
-    labels:
-      - 'performance'
+    when:
+      labels:
+        - 'performance'
   - title: '📖 Documentation'
     collapse-after: 1
-    labels:
-      - 'docs'
-      - 'documentation'
+    when:
+      labels:
+        - 'docs'
+        - 'documentation'
   - title: '🧰 Maintenance'
     collapse-after: 1
-    labels:
-      - 'chore'
-      - 'refactor'
-      - 'ci'
+    when:
+      labels:
+        - 'chore'
+        - 'refactor'
+        - 'ci'
   - title: '📦 Dependencies'
     collapse-after: 1
-    labels:
-      - 'dependencies'
+    when:
+      labels:
+        - 'dependencies'
 
 # Auto-apply labels based on PR title (conventional commits) so the
 # categories above actually populate without anyone touching labels by
